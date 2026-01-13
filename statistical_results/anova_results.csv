@@ -1,0 +1,3 @@
+metric,f_statistic,p_value,df_between,df_within,is_significant,significance_level
+Entropy_Bits_Per_Byte,2.0488852544816027,0.10836676525980646,3,196,False,ns
+Serial_Correlation_Coefficient,0.16730979207738475,0.9183278408744877,3,196,False,ns

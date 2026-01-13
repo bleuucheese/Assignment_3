@@ -1,0 +1,9 @@
+metric,f_statistic,p_value,df_between,df_within,is_significant,significance_level
+KeyGen_ns,inf,0.0,3,39996,True,***
+Encaps_ns,119408.47465912653,0.0,3,39996,True,***
+Decaps_ns,564982.1023240649,0.0,3,39996,True,***
+KDF_ns,37530.95364590994,0.0,3,39996,True,***
+Encryption_ns,625474.2583285276,0.0,3,39996,True,***
+Decryption_ns,576775.9456770413,0.0,3,39996,True,***
+Total_ns,822014.1409379832,0.0,3,39996,True,***
+Peak_Alloc_KB,227.210098912831,3.537234559869414e-146,3,39996,True,***

@@ -1,0 +1,107 @@
+================================================================================
+STATISTICAL ANALYSIS REPORT
+PQC Cryptography Benchmarking Suite - ENT Randomness Tests
+================================================================================
+
+DATASET OVERVIEW
+----------------------------------------
+Total observations: 200
+Models analyzed: ModelA_Kyber512, ModelB_BIKE_L1, ModelC_X25519, ModelD_PSK_Ascon80pq
+Metrics analyzed: Entropy_Bits_Per_Byte, Serial_Correlation_Coefficient
+Observations per model:
+  - ModelA_Kyber512: 50
+  - ModelB_BIKE_L1: 50
+  - ModelC_X25519: 50
+  - ModelD_PSK_Ascon80pq: 50
+
+DESCRIPTIVE STATISTICS
+================================================================================
+
+
+Entropy_Bits_Per_Byte
+----------------------------------------
+Model                             Mean          Std                    95% CI
+---------------------------------------------------------------------------
+ModelA_Kyber512               7.999913     0.000008      [7.999910, 7.999915]
+ModelB_BIKE_L1                7.999913     0.000006      [7.999911, 7.999915]
+ModelC_X25519                 7.999910     0.000008      [7.999907, 7.999912]
+ModelD_PSK_Ascon80pq          7.999912     0.000006      [7.999911, 7.999914]
+
+Serial_Correlation_Coefficient
+----------------------------------------
+Model                             Mean          Std                    95% CI
+---------------------------------------------------------------------------
+ModelA_Kyber512               0.000011     0.000733     [-0.000197, 0.000219]
+ModelB_BIKE_L1               -0.000075     0.000589     [-0.000243, 0.000092]
+ModelC_X25519                -0.000015     0.000561     [-0.000174, 0.000145]
+ModelD_PSK_Ascon80pq         -0.000000     0.000752     [-0.000214, 0.000213]
+
+
+ONE-WAY ANOVA RESULTS
+================================================================================
+H0: All group means are equal
+H1: At least one group mean differs
+--------------------------------------------------------------------------------
+
+
+Entropy_Bits_Per_Byte
+----------------------------------------
+F-statistic: 2.0489
+p-value: 1.08e-01
+df (between, within): (3, 196)
+Significance: ns (NOT significant - fail to reject H0)
+
+Serial_Correlation_Coefficient
+----------------------------------------
+F-statistic: 0.1673
+p-value: 9.18e-01
+df (between, within): (3, 196)
+Significance: ns (NOT significant - fail to reject H0)
+
+
+PAIRWISE T-TEST RESULTS (Bonferroni corrected)
+================================================================================
+Using Welch's t-test (unequal variances)
+--------------------------------------------------------------------------------
+
+
+Entropy_Bits_Per_Byte
+------------------------------------------------------------
+Comparison                                           t            p        d    Sig
+--------------------------------------------------------------------------------
+ModelA_Kyber512 vs ModelB_BIKE_L1               -0.083     1.00e+00   -0.017     ns
+ModelA_Kyber512 vs ModelC_X25519                 1.810     4.40e-01    0.362     ns
+ModelA_Kyber512 vs ModelD_PSK_Ascon80pq          0.321     1.00e+00    0.064     ns
+ModelB_BIKE_L1 vs ModelC_X25519                  2.151     2.05e-01    0.430     ns
+ModelB_BIKE_L1 vs ModelD_PSK_Ascon80pq           0.486     1.00e+00    0.097     ns
+ModelC_X25519 vs ModelD_PSK_Ascon80pq           -1.769     4.82e-01   -0.354     ns
+
+Serial_Correlation_Coefficient
+------------------------------------------------------------
+Comparison                                           t            p        d    Sig
+--------------------------------------------------------------------------------
+ModelA_Kyber512 vs ModelB_BIKE_L1                0.650     1.00e+00    0.130     ns
+ModelA_Kyber512 vs ModelC_X25519                 0.201     1.00e+00    0.040     ns
+ModelA_Kyber512 vs ModelD_PSK_Ascon80pq          0.079     1.00e+00    0.016     ns
+ModelB_BIKE_L1 vs ModelC_X25519                 -0.523     1.00e+00   -0.105     ns
+ModelB_BIKE_L1 vs ModelD_PSK_Ascon80pq          -0.553     1.00e+00   -0.111     ns
+ModelC_X25519 vs ModelD_PSK_Ascon80pq           -0.109     1.00e+00   -0.022     ns
+
+
+LEGEND
+================================================================================
+Significance levels:
+  *** : p < 0.001 (highly significant)
+  **  : p < 0.01 (very significant)
+  *   : p < 0.05 (significant)
+  ns  : p >= 0.05 (not significant)
+
+Effect size (Cohen's d):
+  |d| < 0.2  : negligible
+  0.2 ≤ |d| < 0.5 : small
+  0.5 ≤ |d| < 0.8 : medium
+  |d| ≥ 0.8 : large
+
+================================================================================
+END OF REPORT
+================================================================================

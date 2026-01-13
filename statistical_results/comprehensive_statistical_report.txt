@@ -1,0 +1,409 @@
+====================================================================================================
+COMPREHENSIVE STATISTICAL ANALYSIS REPORT
+PQC Cryptography Performance Benchmarking - 10,000 Iterations
+====================================================================================================
+
+DATASET OVERVIEW
+--------------------------------------------------
+Total observations: 40,000
+Models analyzed: 4
+  • ModelA_Kyber512: 10,000 observations
+  • ModelB_X25519: 10,000 observations
+  • ModelC_BIKE_L1: 10,000 observations
+  • ModelD_Ascon80pq: 10,000 observations
+Metrics analyzed: 8
+  • KeyGen_ns
+  • Encaps_ns
+  • Decaps_ns
+  • KDF_ns
+  • Encryption_ns
+  • Decryption_ns
+  • Total_ns
+  • Peak_Alloc_KB
+
+====================================================================================================
+ONE-WAY ANOVA RESULTS (Testing for Significant Differences Between Models)
+====================================================================================================
+
+Null Hypothesis (H0): All group means are equal
+Alternative Hypothesis (H1): At least one group mean is different
+Significance Level: α = 0.05
+
+Metric                             F-Statistic              p-value  df (between,within)          Result
+----------------------------------------------------------------------------------------------------
+KeyGen_ns                                  inf             0.00e+00           (3, 39996) SIGNIFICANT ***
+Encaps_ns                          119408.4747             0.00e+00           (3, 39996) SIGNIFICANT ***
+Decaps_ns                          564982.1023             0.00e+00           (3, 39996) SIGNIFICANT ***
+KDF_ns                              37530.9536             0.00e+00           (3, 39996) SIGNIFICANT ***
+Encryption_ns                      625474.2583             0.00e+00           (3, 39996) SIGNIFICANT ***
+Decryption_ns                      576775.9457             0.00e+00           (3, 39996) SIGNIFICANT ***
+Total_ns                           822014.1409             0.00e+00           (3, 39996) SIGNIFICANT ***
+Peak_Alloc_KB                         227.2101            3.54e-146           (3, 39996) SIGNIFICANT ***
+
+====================================================================================================
+DETAILED HYPOTHESES AND STATISTICAL INTERPRETATION
+====================================================================================================
+
+RESEARCH CONTEXT:
+--------------------------------------------------------------------------------
+This analysis evaluates whether the choice of cryptographic model significantly affects
+performance metrics. Four models are compared:
+  • ModelA_Kyber512: Hybrid ASCON-128a + Kyber-512 (Lattice-based PQC)
+  • ModelB_X25519: Hybrid ASCON-128a + X25519 (Classical ECDH baseline)
+  • ModelC_BIKE_L1: Hybrid ASCON-128a + BIKE-L1 (Code-based PQC)
+  • ModelD_Ascon80pq: Standalone ASCON-80pq (Non-hybrid PQ symmetric)
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+KeyGen_ns
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Description: Asymmetric key generation time (nanoseconds)
+  Research Question: How much overhead do PQC key pairs require?
+
+  HYPOTHESES:
+    H₀ (Null): All algorithms have equal mean key generation time
+    H₁ (Alternative): Key generation complexity differs between algorithms
+
+  TEST RESULTS:
+    F-statistic: F(3, 39996) = inf
+    p-value: 0.00e+00
+    Significance level: α = 0.05
+
+  DECISION: ✓ REJECT H₀
+  INTERPRETATION: The choice of cryptographic model has a statistically
+                  significant effect on KeyGen_ns.
+  EVIDENCE STRENGTH: Very strong (p < 0.001)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Encaps_ns
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Description: KEM encapsulation time (nanoseconds)
+  Research Question: How do PQC KEMs compare to classical X25519?
+
+  HYPOTHESES:
+    H₀ (Null): All KEM algorithms have equal mean encapsulation time
+    H₁ (Alternative): KEM algorithms differ in encapsulation complexity
+
+  TEST RESULTS:
+    F-statistic: F(3, 39996) = 119408.4747
+    p-value: 0.00e+00
+    Significance level: α = 0.05
+
+  DECISION: ✓ REJECT H₀
+  INTERPRETATION: The choice of cryptographic model has a statistically
+                  significant effect on Encaps_ns.
+  EVIDENCE STRENGTH: Very strong (p < 0.001)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Decaps_ns
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Description: KEM decapsulation time (nanoseconds)
+  Research Question: What is the decapsulation overhead of PQC?
+
+  HYPOTHESES:
+    H₀ (Null): All KEM algorithms have equal mean decapsulation time
+    H₁ (Alternative): KEM algorithms differ in decapsulation complexity
+
+  TEST RESULTS:
+    F-statistic: F(3, 39996) = 564982.1023
+    p-value: 0.00e+00
+    Significance level: α = 0.05
+
+  DECISION: ✓ REJECT H₀
+  INTERPRETATION: The choice of cryptographic model has a statistically
+                  significant effect on Decaps_ns.
+  EVIDENCE STRENGTH: Very strong (p < 0.001)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+KDF_ns
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Description: Key derivation function time (nanoseconds)
+  Research Question: Is KDF overhead consistent across hybrid architectures?
+
+  HYPOTHESES:
+    H₀ (Null): All models have equal mean KDF time
+    H₁ (Alternative): Key derivation overhead varies by model
+
+  TEST RESULTS:
+    F-statistic: F(3, 39996) = 37530.9536
+    p-value: 0.00e+00
+    Significance level: α = 0.05
+
+  DECISION: ✓ REJECT H₀
+  INTERPRETATION: The choice of cryptographic model has a statistically
+                  significant effect on KDF_ns.
+  EVIDENCE STRENGTH: Very strong (p < 0.001)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Encryption_ns
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Description: ASCON-128a symmetric encryption time (nanoseconds)
+  Research Question: Does KEM choice impact symmetric cipher performance?
+
+  HYPOTHESES:
+    H₀ (Null): All models have equal mean encryption time
+    H₁ (Alternative): Hybrid architecture affects symmetric encryption performance
+
+  TEST RESULTS:
+    F-statistic: F(3, 39996) = 625474.2583
+    p-value: 0.00e+00
+    Significance level: α = 0.05
+
+  DECISION: ✓ REJECT H₀
+  INTERPRETATION: The choice of cryptographic model has a statistically
+                  significant effect on Encryption_ns.
+  EVIDENCE STRENGTH: Very strong (p < 0.001)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Decryption_ns
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Description: ASCON-128a symmetric decryption time (nanoseconds)
+  Research Question: Is decryption overhead consistent across models?
+
+  HYPOTHESES:
+    H₀ (Null): All models have equal mean decryption time
+    H₁ (Alternative): Hybrid architecture affects symmetric decryption performance
+
+  TEST RESULTS:
+    F-statistic: F(3, 39996) = 576775.9457
+    p-value: 0.00e+00
+    Significance level: α = 0.05
+
+  DECISION: ✓ REJECT H₀
+  INTERPRETATION: The choice of cryptographic model has a statistically
+                  significant effect on Decryption_ns.
+  EVIDENCE STRENGTH: Very strong (p < 0.001)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Total_ns
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Description: Total cryptographic operation latency (nanoseconds)
+  Research Question: What is the "Security Tax" of PQC integration?
+
+  HYPOTHESES:
+    H₀ (Null): μ_Kyber = μ_X25519 = μ_BIKE = μ_Ascon80pq (equal computational cost)
+    H₁ (Alternative): At least one model has different mean latency
+
+  TEST RESULTS:
+    F-statistic: F(3, 39996) = 822014.1409
+    p-value: 0.00e+00
+    Significance level: α = 0.05
+
+  DECISION: ✓ REJECT H₀
+  INTERPRETATION: The choice of cryptographic model has a statistically
+                  significant effect on Total_ns.
+  EVIDENCE STRENGTH: Very strong (p < 0.001)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Peak_Alloc_KB
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Description: Peak memory allocation (kilobytes)
+  Research Question: Which model is most suitable for memory-constrained IoT?
+
+  HYPOTHESES:
+    H₀ (Null): All models have equal mean peak memory usage
+    H₁ (Alternative): Memory requirements vary by cryptographic algorithm
+
+  TEST RESULTS:
+    F-statistic: F(3, 39996) = 227.2101
+    p-value: 3.54e-146
+    Significance level: α = 0.05
+
+  DECISION: ✓ REJECT H₀
+  INTERPRETATION: The choice of cryptographic model has a statistically
+                  significant effect on Peak_Alloc_KB.
+  EVIDENCE STRENGTH: Very strong (p < 0.001)
+
+
+====================================================================================================
+DESCRIPTIVE STATISTICS BY MODEL
+====================================================================================================
+
+
+KeyGen_ns
+--------------------------------------------------------------------------------
+Model                            N            Mean         Std Dev    95% CI Lower    95% CI Upper
+-----------------------------------------------------------------------------------------------
+ModelA_Kyber512             10,000    1406100.0000          0.0000    1406100.0000    1406100.0000
+ModelB_X25519               10,000     511500.0000          0.0000     511500.0000     511500.0000
+ModelC_BIKE_L1              10,000     632500.0000          0.0000     632500.0000     632500.0000
+ModelD_Ascon80pq            10,000       5500.0000          0.0000       5500.0000       5500.0000
+
+Encaps_ns
+--------------------------------------------------------------------------------
+Model                            N            Mean         Std Dev    95% CI Lower    95% CI Upper
+-----------------------------------------------------------------------------------------------
+ModelA_Kyber512             10,000     141623.8000      23362.7521     141165.8430     142081.7570
+ModelB_X25519               10,000      63723.4300      10361.0369      63520.3328      63926.5272
+ModelC_BIKE_L1              10,000     164526.1400      35262.2990     163834.9280     165217.3520
+ModelD_Ascon80pq            10,000          0.0000          0.0000          0.0000          0.0000
+
+Decaps_ns
+--------------------------------------------------------------------------------
+Model                            N            Mean         Std Dev    95% CI Lower    95% CI Upper
+-----------------------------------------------------------------------------------------------
+ModelA_Kyber512             10,000      83168.7400      35625.5982      82470.4066      83867.0734
+ModelB_X25519               10,000      44127.0900      13913.1252      43854.3647      44399.8153
+ModelC_BIKE_L1              10,000     740749.7200      85147.9269     739080.6493     742418.7907
+ModelD_Ascon80pq            10,000          0.0000          0.0000          0.0000          0.0000
+
+KDF_ns
+--------------------------------------------------------------------------------
+Model                            N            Mean         Std Dev    95% CI Lower    95% CI Upper
+-----------------------------------------------------------------------------------------------
+ModelA_Kyber512             10,000      33098.4900       6920.1005      32962.8421      33234.1379
+ModelB_X25519               10,000      37832.8000      13189.5231      37574.2588      38091.3412
+ModelC_BIKE_L1              10,000      34415.9100      10533.3013      34209.4361      34622.3839
+ModelD_Ascon80pq            10,000          0.0000          0.0000          0.0000          0.0000
+
+Encryption_ns
+--------------------------------------------------------------------------------
+Model                            N            Mean         Std Dev    95% CI Lower    95% CI Upper
+-----------------------------------------------------------------------------------------------
+ModelA_Kyber512             10,000  133666168.1900    3449912.2880  133598542.9657  133733793.4143
+ModelB_X25519               10,000  134509730.3000    3731674.7840  134436581.9637  134582878.6363
+ModelC_BIKE_L1              10,000  133908102.2100    3536505.1226  133838779.5919  133977424.8281
+ModelD_Ascon80pq            10,000  195391409.9000    4677145.6159  195299728.4325  195483091.3675
+
+Decryption_ns
+--------------------------------------------------------------------------------
+Model                            N            Mean         Std Dev    95% CI Lower    95% CI Upper
+-----------------------------------------------------------------------------------------------
+ModelA_Kyber512             10,000  134558070.2800    3599501.9728  134487512.7968  134628627.7632
+ModelB_X25519               10,000  134890083.1200    3648091.8244  134818573.1780  134961593.0620
+ModelC_BIKE_L1              10,000  134626653.4500    3919050.8131  134549832.1664  134703474.7336
+ModelD_Ascon80pq            10,000  195902444.4900    4830942.3816  195807748.2964  195997140.6836
+
+Total_ns
+--------------------------------------------------------------------------------
+Model                            N            Mean         Std Dev    95% CI Lower    95% CI Upper
+-----------------------------------------------------------------------------------------------
+ModelA_Kyber512             10,000  268482129.5000    6037098.9826  268363790.2095  268600468.7905
+ModelB_X25519               10,000  269545496.7400    6309990.0322  269421808.2357  269669185.2443
+ModelC_BIKE_L1              10,000  269474447.4300    6292346.0996  269351104.7822  269597790.0778
+ModelD_Ascon80pq            10,000  391293854.3900    8099285.6810  391135092.0897  391452616.6903
+
+Peak_Alloc_KB
+--------------------------------------------------------------------------------
+Model                            N            Mean         Std Dev    95% CI Lower    95% CI Upper
+-----------------------------------------------------------------------------------------------
+ModelA_Kyber512             10,000       2570.1211       1438.2288       2541.9289       2598.3132
+ModelB_X25519               10,000       2559.3304       1432.9135       2531.2425       2587.4184
+ModelC_BIKE_L1              10,000       2589.7110       1438.2665       2561.5181       2617.9039
+ModelD_Ascon80pq            10,000       2157.5420       1198.4137       2134.0507       2181.0333
+
+====================================================================================================
+PAIRWISE T-TEST RESULTS (Welch's t-test with Bonferroni Correction)
+====================================================================================================
+
+Post-hoc pairwise comparisons to identify which specific model pairs differ.
+Bonferroni correction applied to control family-wise error rate.
+
+
+KeyGen_ns
+----------------------------------------------------------------------------------------------------
+Comparison                                        t-stat         p-value       Mean Diff    Cohen d      Sig
+----------------------------------------------------------------------------------------------------
+ModelA_Kyber512 vs ModelB_X25519                     inf        0.00e+00     894600.0000      0.000      ***
+ModelA_Kyber512 vs ModelC_BIKE_L1                    inf        0.00e+00     773600.0000      0.000      ***
+ModelA_Kyber512 vs ModelD_Ascon80pq                  inf        0.00e+00    1400600.0000      0.000      ***
+ModelB_X25519 vs ModelC_BIKE_L1                     -inf        0.00e+00    -121000.0000      0.000      ***
+ModelB_X25519 vs ModelD_Ascon80pq                    inf        0.00e+00     506000.0000      0.000      ***
+ModelC_BIKE_L1 vs ModelD_Ascon80pq                   inf        0.00e+00     627000.0000      0.000      ***
+
+Encaps_ns
+----------------------------------------------------------------------------------------------------
+Comparison                                        t-stat         p-value       Mean Diff    Cohen d      Sig
+----------------------------------------------------------------------------------------------------
+ModelA_Kyber512 vs ModelB_X25519                 304.808        0.00e+00      77900.3700      4.311      ***
+ModelA_Kyber512 vs ModelC_BIKE_L1                -54.143        0.00e+00     -22902.3400     -0.766      ***
+ModelA_Kyber512 vs ModelD_Ascon80pq              606.195        0.00e+00     141623.8000      8.573      ***
+ModelB_X25519 vs ModelC_BIKE_L1                 -274.271        0.00e+00    -100802.7100     -3.879      ***
+ModelB_X25519 vs ModelD_Ascon80pq                615.029        0.00e+00      63723.4300      8.698      ***
+ModelC_BIKE_L1 vs ModelD_Ascon80pq               466.578        0.00e+00     164526.1400      6.598      ***
+
+Decaps_ns
+----------------------------------------------------------------------------------------------------
+Comparison                                        t-stat         p-value       Mean Diff    Cohen d      Sig
+----------------------------------------------------------------------------------------------------
+ModelA_Kyber512 vs ModelB_X25519                 102.080        0.00e+00      39041.6500      1.444      ***
+ModelA_Kyber512 vs ModelC_BIKE_L1               -712.436        0.00e+00    -657580.9800    -10.075      ***
+ModelA_Kyber512 vs ModelD_Ascon80pq              233.452        0.00e+00      83168.7400      3.302      ***
+ModelB_X25519 vs ModelC_BIKE_L1                 -807.424        0.00e+00    -696622.6300    -11.419      ***
+ModelB_X25519 vs ModelD_Ascon80pq                317.162        0.00e+00      44127.0900      4.485      ***
+ModelC_BIKE_L1 vs ModelD_Ascon80pq               869.956        0.00e+00     740749.7200     12.303      ***
+
+KDF_ns
+----------------------------------------------------------------------------------------------------
+Comparison                                        t-stat         p-value       Mean Diff    Cohen d      Sig
+----------------------------------------------------------------------------------------------------
+ModelA_Kyber512 vs ModelD_Ascon80pq              478.295        0.00e+00      33098.4900      6.764      ***
+ModelB_X25519 vs ModelD_Ascon80pq                286.840        0.00e+00      37832.8000      4.057      ***
+ModelC_BIKE_L1 vs ModelD_Ascon80pq               326.734        0.00e+00      34415.9100      4.621      ***
+ModelA_Kyber512 vs ModelB_X25519                 -31.785       6.72e-214      -4734.3100     -0.450      ***
+ModelB_X25519 vs ModelC_BIKE_L1                   20.243        2.18e-89       3416.8900      0.286      ***
+ModelA_Kyber512 vs ModelC_BIKE_L1                -10.453        1.01e-24      -1317.4200     -0.148      ***
+
+Encryption_ns
+----------------------------------------------------------------------------------------------------
+Comparison                                        t-stat         p-value       Mean Diff    Cohen d      Sig
+----------------------------------------------------------------------------------------------------
+ModelA_Kyber512 vs ModelD_Ascon80pq            -1062.059        0.00e+00  -61725241.7100    -15.020      ***
+ModelB_X25519 vs ModelD_Ascon80pq              -1017.510        0.00e+00  -60881679.6000    -14.390      ***
+ModelC_BIKE_L1 vs ModelD_Ascon80pq             -1048.548        0.00e+00  -61483307.6900    -14.829      ***
+ModelA_Kyber512 vs ModelB_X25519                 -16.599        1.11e-60    -843562.1100     -0.235      ***
+ModelB_X25519 vs ModelC_BIKE_L1                   11.702        9.47e-31     601628.0900      0.165      ***
+ModelA_Kyber512 vs ModelC_BIKE_L1                 -4.897        5.89e-06    -241934.0200     -0.069      ***
+
+Decryption_ns
+----------------------------------------------------------------------------------------------------
+Comparison                                        t-stat         p-value       Mean Diff    Cohen d      Sig
+----------------------------------------------------------------------------------------------------
+ModelA_Kyber512 vs ModelD_Ascon80pq            -1018.251        0.00e+00  -61344374.2100    -14.400      ***
+ModelB_X25519 vs ModelD_Ascon80pq              -1007.862        0.00e+00  -61012361.3700    -14.253      ***
+ModelC_BIKE_L1 vs ModelD_Ascon80pq              -985.032        0.00e+00  -61275791.0400    -13.930      ***
+ModelA_Kyber512 vs ModelB_X25519                  -6.478        5.69e-10    -332012.8400     -0.092      ***
+ModelB_X25519 vs ModelC_BIKE_L1                    4.920        5.23e-06     263429.6700      0.070      ***
+ModelA_Kyber512 vs ModelC_BIKE_L1                 -1.289        1.000000     -68583.1700     -0.018       ns
+
+Total_ns
+----------------------------------------------------------------------------------------------------
+Comparison                                        t-stat         p-value       Mean Diff    Cohen d      Sig
+----------------------------------------------------------------------------------------------------
+ModelA_Kyber512 vs ModelD_Ascon80pq            -1215.749        0.00e+00 -122811724.8900    -17.193      ***
+ModelB_X25519 vs ModelD_Ascon80pq              -1185.805        0.00e+00 -121748357.6500    -16.770      ***
+ModelC_BIKE_L1 vs ModelD_Ascon80pq             -1187.750        0.00e+00 -121819406.9600    -16.797      ***
+ModelA_Kyber512 vs ModelB_X25519                 -12.177        3.28e-33   -1063367.2400     -0.172      ***
+ModelA_Kyber512 vs ModelC_BIKE_L1                -11.380        3.92e-29    -992317.9300     -0.161      ***
+ModelB_X25519 vs ModelC_BIKE_L1                    0.797        1.000000      71049.3100      0.011       ns
+
+Peak_Alloc_KB
+----------------------------------------------------------------------------------------------------
+Comparison                                        t-stat         p-value       Mean Diff    Cohen d      Sig
+----------------------------------------------------------------------------------------------------
+ModelC_BIKE_L1 vs ModelD_Ascon80pq                23.085       1.47e-115        432.1690      0.326      ***
+ModelA_Kyber512 vs ModelD_Ascon80pq               22.038       1.50e-105        412.5791      0.312      ***
+ModelB_X25519 vs ModelD_Ascon80pq                 21.509       1.18e-100        401.7885      0.304      ***
+ModelB_X25519 vs ModelC_BIKE_L1                   -1.496        0.807381        -30.3806     -0.021       ns
+ModelA_Kyber512 vs ModelB_X25519                   0.532        1.000000         10.7906      0.008       ns
+ModelA_Kyber512 vs ModelC_BIKE_L1                 -0.963        1.000000        -19.5900     -0.014       ns
+
+====================================================================================================
+LEGEND AND INTERPRETATION GUIDE
+====================================================================================================
+
+Significance Markers:
+  *** : p < 0.001 (highly significant - very strong evidence against H₀)
+  **  : p < 0.01  (very significant - strong evidence against H₀)
+  *   : p < 0.05  (significant - moderate evidence against H₀)
+  ns  : p >= 0.05 (not significant - insufficient evidence to reject H₀)
+
+Effect Size (Cohen's d) - Practical Significance:
+  |d| < 0.2      : negligible effect (difference exists but practically meaningless)
+  0.2 ≤ |d| < 0.5: small effect (noticeable difference, may be practically relevant)
+  0.5 ≤ |d| < 0.8: medium effect (substantial difference, likely practically important)
+  |d| ≥ 0.8      : large effect (major difference, definitely practically significant)
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

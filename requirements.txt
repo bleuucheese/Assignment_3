@@ -39,6 +39,9 @@ pandas==2.0.0
 # Plotting and visualization
 matplotlib==3.7.0
 
+# Statistical visualization
+seaborn==0.13.2
+
 # ============================================================================
 # PERFORMANCE PROFILING (Optional but Recommended)
 # ============================================================================
